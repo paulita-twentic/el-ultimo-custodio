@@ -1,0 +1,64 @@
+/* Variables, reset y estilos generales */
+:root {
+  --sans:
+    system-ui, -apple-system, "Segoe UI", Roboto, "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC",
+    "Source Han Sans SC", "WenQuanYi Micro Hei", sans-serif;
+  --serif:
+    Georgia, "Times New Roman", "Songti SC", "STSong", "Noto Serif CJK SC",
+    "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  --gold: #f0d68a;
+  --gold2: #e6c877;
+  --edge: #a8894a;
+  --ink: #e9e4d4;
+  --dim: #b9c2d6;
+  --panel: #0f1a2e;
+  --card: #14233d;
+  --line: #3b4a66;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  /* Sin menú de "mantener pulsado" de iOS al dejar el dedo sobre un botón */
+  -webkit-touch-callout: none;
+}
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  background: #070b14;
+  color: var(--ink);
+  font-family: var(--sans);
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+canvas {
+  display: block;
+  position: fixed;
+  inset: 0;
+  cursor: crosshair;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--serif);
+  letter-spacing: 0.04em;
+}
+.cjk h1,
+.cjk h2,
+.cjk h3 {
+  letter-spacing: 0.1em;
+}
+.cjk .sub,
+.cjk #banner span,
+.cjk .panel p.story {
+  font-style: normal;
+}
+button {
+  font-family: inherit;
+  color: inherit;
+}

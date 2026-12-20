@@ -1,0 +1,210 @@
+/* Controles táctiles y aviso de girar el móvil */
+#joy,
+#aim,
+#rotate {
+  display: none;
+}
+body:not([data-mode="play"]):not([data-mode="pause"]):not([data-mode="dead"])
+  :is(#top, #corner, #hud, #joy, #aim) {
+  display: none !important;
+}
+.touch canvas {
+  cursor: default;
+}
+.touch #top {
+  top: max(8px, env(safe-area-inset-top));
+  font-size: 12px;
+  padding: 5px 14px;
+  max-width: 40vw;
+}
+.touch #corner {
+  top: max(8px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+}
+.touch #gold {
+  font-size: 12px;
+  padding: 5px 10px;
+}
+.touch #pauseBtn {
+  width: 46px;
+  height: 40px;
+  font-size: 15px;
+}
+.touch #hud {
+  position: static;
+  transform: none;
+  padding: 0;
+  background: none;
+  border: 0;
+  display: block;
+}
+.touch .bars {
+  position: fixed;
+  top: max(8px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  width: 200px;
+}
+.touch .abil {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 236px;
+  height: 190px;
+  display: block;
+}
+.touch .slot {
+  position: absolute;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  touch-action: none;
+}
+.touch .slot .key {
+  display: none;
+}
+.touch .slot .cost {
+  right: 0;
+  left: 0;
+  text-align: center;
+  bottom: 5px;
+}
+.touch .slot .pips {
+  top: 6px;
+}
+.touch #s0 {
+  right: 0;
+  bottom: 0;
+  width: 92px;
+  height: 92px;
+}
+.touch #s0 .ic {
+  font-size: 42px;
+}
+.touch #s1 {
+  right: 104px;
+  bottom: 2px;
+}
+.touch #s2 {
+  right: 86px;
+  bottom: 82px;
+}
+.touch #s3 {
+  right: 6px;
+  bottom: 106px;
+}
+.touch .slot:active {
+  filter: brightness(1.4);
+}
+.touch #joy {
+  display: block;
+  position: fixed;
+  left: max(26px, env(safe-area-inset-left));
+  bottom: max(22px, env(safe-area-inset-bottom));
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #0d162688;
+  border: 2px solid #a8894a99;
+  touch-action: none;
+  opacity: 0.55;
+  transition: opacity 0.15s;
+}
+/* Joystick flotante: aparece bajo el pulgar mientras se usa */
+.touch #joy.active {
+  opacity: 1;
+}
+/* Joystick de apuntado: más pequeño, a la derecha del de moverse */
+.touch #aim {
+  display: block;
+  position: fixed;
+  left: calc(max(26px, env(safe-area-inset-left)) + 168px);
+  bottom: max(28px, env(safe-area-inset-bottom));
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: #2a0d1288;
+  border: 2px solid #e0705a99;
+  touch-action: none;
+  opacity: 0.6;
+  transition: opacity 0.15s;
+}
+.touch #aim.active {
+  opacity: 1;
+}
+.touch #aim::after {
+  content: "➶";
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #ffd2c4aa;
+  pointer-events: none;
+}
+.touch #aim.aiming {
+  border-color: #ff8a6a;
+  box-shadow: 0 0 14px #ff6a4a88;
+}
+.touch #aimKnob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffb59a, #b5452e);
+  box-shadow: 0 2px 8px #000a;
+  pointer-events: none;
+  z-index: 1;
+}
+.touch #knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, var(--gold), #8f7030);
+  box-shadow: 0 2px 10px #000a;
+  pointer-events: none;
+}
+.touch #banner div {
+  font-size: 36px;
+}
+.touch #banner span {
+  font-size: 17px;
+}
+@media (orientation: portrait) {
+  .touch #rotate {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    background: #070b14;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    text-align: center;
+    padding: 30px;
+    font: 22px var(--serif);
+    color: var(--gold);
+  }
+  .touch #rotate span {
+    font-size: 70px;
+    animation: rot 1.8s ease-in-out infinite;
+  }
+}
+@keyframes rot {
+  0%,
+  20% {
+    transform: rotate(0);
+  }
+  70%,
+  to {
+    transform: rotate(-90deg);
+  }
+}

@@ -1,0 +1,137 @@
+/* Ajustes para móvil y pantallas pequeñas */
+.touch #overlay {
+  padding: max(6px, env(safe-area-inset-top))
+    max(10px, env(safe-area-inset-right)) max(6px, env(safe-area-inset-bottom))
+    max(10px, env(safe-area-inset-left));
+}
+.touch .panel {
+  padding: 14px 18px;
+}
+.touch .panel h1 {
+  font-size: 32px;
+}
+.touch .panel h2 {
+  font-size: 22px;
+  margin-bottom: 6px;
+}
+.touch .panel .sub {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+.touch .panel p.story {
+  font-size: 15px;
+  margin: 6px auto;
+}
+.touch button.go,
+.touch button.alt {
+  padding: 9px 22px;
+  font-size: 15px;
+  min-width: 180px;
+}
+.touch .btns {
+  margin-top: 8px;
+  gap: 8px;
+}
+.touch .langs,
+.touch small.credit {
+  margin-top: 8px;
+}
+.touch .panel.camp {
+  padding: 0;
+  height: 100%;
+}
+@media (max-height: 520px) {
+  .camp-head {
+    padding: 6px 10px;
+    gap: 6px 10px;
+  }
+  .camp-head h2 {
+    font-size: 17px;
+  }
+  .tabs button {
+    padding: 6px 10px;
+    font-size: 13px;
+  }
+  .camp-stats {
+    gap: 9px;
+    font-size: 13px;
+  }
+  .camp-stats .bar.xp {
+    width: 60px;
+  }
+  .camp-body {
+    padding: 8px 10px;
+  }
+  .camp-foot {
+    padding: 6px 10px;
+  }
+  .shop {
+    grid-template-columns: 190px 1fr;
+    gap: 10px;
+  }
+  .islot {
+    font-size: 22px;
+  }
+  .item {
+    padding: 6px 8px;
+  }
+  .lvls {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .world {
+    padding: 8px 10px;
+  }
+  .skills {
+    grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+    gap: 8px;
+  }
+  .skill {
+    padding: 8px 10px;
+    gap: 4px;
+  }
+}
+@media (max-width: 720px) {
+  .camp-head h2 {
+    display: none;
+  }
+}
+@media (max-height: 520px), (max-width: 720px) {
+  .hero {
+    grid-template-columns: 190px 1fr;
+    gap: 10px;
+  }
+  .hero-prev {
+    height: 190px;
+  }
+  .hero-opts .items {
+    grid-template-columns: 1fr;
+  }
+  .look-row .lbl {
+    width: 86px;
+  }
+  .sw {
+    width: 24px;
+    height: 24px;
+  }
+  .abchoice {
+    grid-template-columns: 20px 1fr;
+  }
+  .abchoice .abopt:last-child {
+    grid-column: 2;
+  }
+}
+/* Pestaña Héroe en pantallas táctiles: botones más grandes para el dedo */
+.touch .sw {
+  width: 34px;
+  height: 34px;
+}
+.touch .ch {
+  padding: 8px 16px;
+  font-size: 14px;
+}
+.touch .look-row .opts {
+  gap: 8px;
+}
+.touch .abopt {
+  padding: 9px 10px;
+}

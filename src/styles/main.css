@@ -1,0 +1,10 @@
+/* Hoja principal: importa las demás en orden (el orden importa por la cascada). */
+@import "./base.css";
+@import "./hud.css";
+@import "./touch.css";
+@import "./moba.css";
+@import "./panels.css";
+@import "./camp.css";
+@import "./responsive.css";
+@import "./mobile-fit.css";
+@import "./modes.css";

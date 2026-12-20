@@ -1,0 +1,113 @@
+/* Ajuste del HUD táctil al tamaño de la pantalla: en móvil los botones ocupan menos
+   y dejan libre el centro. --ui va de 0.62 (móvil bajo) a 1 (tableta). */
+.touch {
+  --ui: 0.66;
+}
+@media (min-height: 430px) {
+  .touch {
+    --ui: 0.78;
+  }
+}
+@media (min-height: 520px) {
+  .touch {
+    --ui: 0.9;
+  }
+}
+@media (min-height: 640px) {
+  .touch {
+    --ui: 1;
+  }
+}
+
+/* Habilidades: mismo dibujo, a escala, pegadas a la esquina inferior derecha */
+.touch .abil {
+  transform: scale(var(--ui));
+  transform-origin: 100% 100%;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+}
+
+/* Joystick de moverse, más pequeño */
+.touch #joy {
+  width: calc(150px * var(--ui));
+  height: calc(150px * var(--ui));
+  left: max(18px, env(safe-area-inset-left));
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+.touch #knob {
+  width: calc(64px * var(--ui));
+  height: calc(64px * var(--ui));
+  margin: calc(-32px * var(--ui)) 0 0 calc(-32px * var(--ui));
+}
+
+/* Joystick de apuntar y disparar: a la derecha, a la izquierda de las habilidades */
+.touch #aim {
+  left: auto;
+  right: calc(max(12px, env(safe-area-inset-right)) + 236px * var(--ui) + 14px);
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: calc(108px * var(--ui));
+  height: calc(108px * var(--ui));
+}
+.touch #aimKnob {
+  width: calc(46px * var(--ui));
+  height: calc(46px * var(--ui));
+  margin: calc(-23px * var(--ui)) 0 0 calc(-23px * var(--ui));
+}
+
+/* Minimapa y oro, más compactos */
+.touch #minimap {
+  width: calc(150px * var(--ui));
+  height: calc(112px * var(--ui));
+}
+.touch #gold {
+  top: calc(max(6px, env(safe-area-inset-top)) + 112px * var(--ui) + 8px);
+  width: calc(56px * var(--ui));
+  height: calc(52px * var(--ui));
+  font-size: 13px;
+}
+.touch #gold::before {
+  width: calc(26px * var(--ui));
+  height: calc(26px * var(--ui));
+}
+.touch #gold b {
+  font-size: 13px;
+}
+
+/* Botones de arriba a la derecha */
+.touch #pauseBtn,
+.touch #homeBtn,
+.touch #fsBtn {
+  width: 38px;
+  height: 38px;
+}
+
+/* Pantalla completa */
+#fsBtn {
+  width: 36px;
+  height: 34px;
+  background: #0d1626d9;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  color: var(--gold2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+#fsBtn[hidden] {
+  display: none;
+}
+.touch #fsBtn {
+  border-radius: 50%;
+  background: var(--moba-glass);
+  border: 1.5px solid #8fa3b3;
+  font-size: 18px;
+}
+#fsBtn.on {
+  color: #7fe9ff;
+}
+
+/* Botón de habilidad mientras se arrastra para apuntarla */
+.touch .slot.aiming {
+  transform: scale(1.1);
+  filter: brightness(1.3) drop-shadow(0 0 10px var(--slot-ring, #7fe9ff));
+}

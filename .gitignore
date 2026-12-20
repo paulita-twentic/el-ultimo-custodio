@@ -1,0 +1,12 @@
+node_modules/
+dist/
+
+# Modelos originales de Tripo/TRELLIS (15-17 MB) y copias sueltas que el juego no usa.
+# Los que usa el juego están en src/assets/models/.
+/*.glb
+/El Ultimo Custodio.html
+
+# Por si acaso: nunca subir secretos ni configuración local
+.env
+.env.*
+*.local

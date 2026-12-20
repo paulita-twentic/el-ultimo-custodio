@@ -1,0 +1,506 @@
+/* Estilo MOBA para móvil: botones redondos con anillo, barras flotantes, minimapa y paneles de cristal oscuro.
+   Todo va bajo .touch para no cambiar la versión de escritorio. */
+.touch {
+  --moba-ring: #7fe9ff;
+  --moba-ring2: #2aa7c9;
+  --moba-glass: #0b1620d9;
+}
+
+/* ----- Vida flotante sobre las unidades ----- */
+#unitbars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+}
+.ub {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: -9px 0 0 -46px;
+  will-change: transform;
+}
+.ub .ubl {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #3c4652, #10161d);
+  border: 1.5px solid #c9d3dc;
+  color: #fff;
+  font: 700 10px/15px var(--sans);
+  text-align: center;
+  box-shadow: 0 1px 3px #000c;
+  flex: none;
+}
+.ub .ubc {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.ub .ubh,
+.ub .ubm {
+  position: relative;
+  width: 70px;
+  height: 8px;
+  background: #0a0d10;
+  border: 1px solid #000;
+  box-shadow: 0 1px 2px #000a;
+  overflow: hidden;
+}
+.ub .ubm {
+  height: 4px;
+}
+.ub .ubh i,
+.ub .ubh s,
+.ub .ubm i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+}
+.ub .ubh s {
+  background: #f3e3c0;
+  z-index: 0;
+}
+.ub .ubh i {
+  z-index: 1;
+  background: linear-gradient(#8bf07a, #2fae3c);
+}
+/* Marcas de vida (una cada ~100 puntos) */
+.ub .ubh::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(var(--seg, 20%) - 1px), #000c calc(var(--seg, 20%) - 1px) var(--seg, 20%));
+}
+.ub .ubm i {
+  background: linear-gradient(#7cc8ff, #2f74d8);
+}
+.ub.me .ubl {
+  border-color: var(--moba-ring);
+  box-shadow: 0 0 6px #5ef0ff99;
+}
+.ub.foe {
+  margin-left: -40px;
+}
+.ub.foe .ubh {
+  width: 58px;
+  height: 7px;
+}
+.ub.foe .ubh i {
+  background: linear-gradient(#ff7a6a, #c3281f);
+}
+.ub.foe .ubl {
+  width: 16px;
+  height: 16px;
+  font-size: 9px;
+  line-height: 13px;
+  border-color: #ff9a8a;
+}
+.ub.boss .ubh {
+  width: 92px;
+  height: 9px;
+}
+.ub.boss .ubh i {
+  background: linear-gradient(#ffd56a, #d0891f);
+}
+.ub.boss .ubl {
+  border-color: #ffd24a;
+}
+
+/* ----- Minimapa ----- */
+#minimap {
+  display: none;
+}
+.touch #minimap {
+  display: block;
+  position: fixed;
+  top: max(6px, env(safe-area-inset-top));
+  left: max(8px, env(safe-area-inset-left));
+  width: 150px;
+  height: 112px;
+  border-radius: 10px 10px 26px 10px;
+  border: 2px solid #8fa3b3;
+  box-shadow:
+    0 0 0 2px #0b1620,
+    0 4px 12px #000b;
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* ----- Oro y nivel bajo el minimapa ----- */
+.touch #gold {
+  position: fixed;
+  top: calc(max(6px, env(safe-area-inset-top)) + 122px);
+  left: max(8px, env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 52px;
+  padding: 0;
+  font-size: 15px;
+  background: var(--moba-glass);
+  border: 1.5px solid #c9a44a;
+  border-radius: 8px;
+  box-shadow: inset 0 0 10px #000;
+}
+.touch #gold b {
+  font-size: 15px;
+  color: #fff;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* ----- Barras del héroe arriba en el centro ----- */
+.touch .bars {
+  top: max(6px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: 230px;
+  gap: 2px;
+  padding: 4px 6px;
+  background: var(--moba-glass);
+  border: 1px solid #ffffff22;
+  border-radius: 6px;
+  box-shadow: 0 3px 10px #0009;
+}
+.touch .bar {
+  border-radius: 2px;
+  border-color: #000;
+}
+.touch .bar.hp {
+  height: 14px;
+}
+.touch .bar.hp i {
+  background: linear-gradient(#ff8070, #c72f24);
+}
+.touch .bar.mp {
+  height: 7px;
+}
+.touch .bar.mp b {
+  display: none;
+}
+.touch .bar b {
+  font: 700 10px/13px var(--sans);
+}
+.touch .xprow {
+  order: 3;
+}
+.touch .xprow .lv {
+  font-size: 10px;
+  min-width: 0;
+}
+.touch .bar.xp {
+  height: 4px;
+}
+/* Nombre del nivel y enemigos: línea fina bajo las barras */
+.touch #top {
+  top: calc(max(6px, env(safe-area-inset-top)) + 46px);
+  padding: 2px 10px;
+  font-size: 11px;
+  background: #0b162099;
+  border: 0;
+  border-radius: 10px;
+}
+
+/* ----- Pausa: botón redondo ----- */
+.touch #pauseBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--moba-glass);
+  border: 1.5px solid #8fa3b3;
+}
+
+/* ----- Botones de habilidad: círculos con anillo metálico y barrido de recarga ----- */
+.touch .slot {
+  border: 0;
+  overflow: visible;
+  background: radial-gradient(circle at 50% 38%, #24384a, #0a1119 70%);
+  box-shadow:
+    0 0 0 2px #0b1620,
+    0 0 0 4px var(--slot-ring, var(--moba-ring2)),
+    0 0 12px var(--slot-glow, #2aa7c966),
+    inset 0 -6px 12px #0008,
+    0 4px 10px #000a;
+}
+.touch .slot .ic {
+  font-size: 28px;
+  color: var(--slot-ic, #c8f6ff);
+  text-shadow:
+    0 0 10px var(--slot-glow, #5ef0ff),
+    0 0 2px #fff;
+  z-index: 1;
+}
+.touch .slot .cd {
+  display: none;
+}
+/* Barrido circular de recarga */
+.touch .slot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(#000c var(--cdp, 0%), transparent 0);
+  z-index: 2;
+  pointer-events: none;
+}
+.touch .slot .cdt {
+  z-index: 3;
+  font: 800 24px var(--sans);
+  color: #fff;
+}
+.touch .slot.oncd .ic {
+  opacity: 0.55;
+}
+.touch .slot .cost {
+  z-index: 3;
+  bottom: -18px;
+  font: 700 10px var(--sans);
+  color: #9fd8ff;
+  text-shadow: 0 0 3px #000;
+}
+/* Puntos de rango en arco por encima del botón */
+.touch .slot .pips {
+  top: -12px;
+  gap: 3px;
+  z-index: 3;
+}
+.touch .slot .pips i {
+  width: 6px;
+  height: 6px;
+  background: #0b1620;
+  border: 1px solid #ffffff44;
+}
+.touch .slot .pips i.on {
+  background: var(--moba-ring);
+  border-color: #fff;
+  box-shadow: 0 0 4px var(--moba-ring);
+}
+/* Colores por habilidad, como gemas distintas */
+.touch #s0 {
+  --slot-ring: #b9c7d2;
+  --slot-glow: #5ef0ff88;
+  background: radial-gradient(circle at 50% 38%, #2e4458, #0a1119 72%);
+  box-shadow:
+    0 0 0 3px #0b1620,
+    0 0 0 6px #b9c7d2,
+    0 0 0 9px #0b162099,
+    0 0 18px #5ef0ff55,
+    inset 0 -8px 16px #0009,
+    0 6px 14px #000b;
+}
+.touch #s0 .ic {
+  font-size: 44px;
+}
+.touch #s1 {
+  --slot-ring: #ff9a4a;
+  --slot-glow: #ff7a2a88;
+  --slot-ic: #ffd9b0;
+}
+.touch #s2 {
+  --slot-ring: #5ef0ff;
+  --slot-glow: #36c9ff88;
+  --slot-ic: #d8fbff;
+}
+.touch #s3 {
+  --slot-ring: #ffd24a;
+  --slot-glow: #ffbf2a88;
+  --slot-ic: #fff1c0;
+}
+.touch .slot.nomana {
+  filter: saturate(0.25) brightness(0.65);
+}
+.touch .slot:active {
+  transform: scale(0.94);
+  filter: brightness(1.35);
+}
+
+/* ----- Joysticks: anillo fino translúcido ----- */
+.touch #joy {
+  background: radial-gradient(circle, #0b162055 55%, #5ef0ff14 100%);
+  border: 2px solid #9fe9ff66;
+  box-shadow:
+    inset 0 0 18px #5ef0ff22,
+    0 0 0 6px #ffffff0d;
+  opacity: 0.7;
+}
+.touch #knob {
+  background: radial-gradient(circle at 40% 35%, #f2fbff, #8fb6c8 60%, #4a6a7c);
+  box-shadow:
+    0 0 0 3px #0b162088,
+    0 0 14px #5ef0ff66,
+    0 3px 10px #000a;
+}
+.touch #aim {
+  background: radial-gradient(circle, #1a0b0b55 55%, #ff6a4a18 100%);
+  border: 2px solid #ffb09a66;
+}
+
+/* Viñeta algo más marcada en móvil, para dar profundidad */
+.touch #vig {
+  background: radial-gradient(ellipse at 50% 48%, transparent 50%, #02040ab8 100%);
+}
+
+/* ===== Detalle ilustrado ===== */
+/* Icono pintado de fondo; el símbolo de texto se oculta */
+.touch .slot {
+  background-size: cover !important;
+  background-position: center !important;
+}
+.touch .slot .ic {
+  opacity: 0;
+}
+/* Marco metálico con brillo (anillo cónico recortado en círculo) */
+.touch .slot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: conic-gradient(
+    from 200deg,
+    #f4fbff,
+    var(--slot-ring, #8fa3b3) 12%,
+    #2a3440 28%,
+    #cfd9e2 42%,
+    #4a5662 58%,
+    var(--slot-ring, #8fa3b3) 72%,
+    #e8f2f8 86%,
+    #f4fbff
+  );
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 calc(100% - 7px), #000 calc(100% - 6px) calc(100% - 1px), transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 0 calc(100% - 7px), #000 calc(100% - 6px) calc(100% - 1px), transparent 100%);
+  pointer-events: none;
+  z-index: 4;
+}
+.touch #s0::after {
+  inset: -9px;
+  -webkit-mask: radial-gradient(circle closest-side, transparent 0 calc(100% - 10px), #000 calc(100% - 9px) calc(100% - 1px), transparent 100%);
+  mask: radial-gradient(circle closest-side, transparent 0 calc(100% - 10px), #000 calc(100% - 9px) calc(100% - 1px), transparent 100%);
+}
+/* Brillo que gira despacio en el anillo cuando la habilidad está lista */
+.touch .slot:not(.oncd):not(.nomana) {
+  animation: slotReady 2.6s ease-in-out infinite;
+}
+@keyframes slotReady {
+  50% {
+    filter: brightness(1.15) drop-shadow(0 0 6px var(--slot-ring, #7fe9ff));
+  }
+}
+.touch .slot .cdt {
+  text-shadow:
+    0 0 6px #000,
+    0 2px 0 #000;
+}
+
+/* Oro: moneda pintada y caja con remaches */
+.touch #gold::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  background: var(--coin) center / contain no-repeat;
+  filter: drop-shadow(0 1px 2px #000);
+}
+.touch #gold {
+  background: linear-gradient(#1a2632, #0a121a);
+  border: 1.5px solid #c9a44a;
+  box-shadow:
+    inset 0 1px 0 #ffffff22,
+    inset 0 0 10px #000,
+    0 3px 8px #000a;
+}
+
+/* Minimapa: marco de metal con doble filo y esquina redondeada grande */
+.touch #minimap {
+  border: 2px solid #c9d3dc;
+  box-shadow:
+    0 0 0 2px #0b1620,
+    0 0 0 4px #6b7884,
+    0 0 0 5px #0b1620,
+    0 6px 14px #000c;
+}
+
+/* Barras flotantes con relieve */
+.ub .ubh,
+.ub .ubm {
+  border: 1px solid #000;
+  outline: 1px solid #ffffff1c;
+}
+.ub .ubh i {
+  box-shadow: inset 0 2px 0 #ffffff55, inset 0 -2px 0 #0004;
+}
+.ub .ubl {
+  background: radial-gradient(circle at 40% 30%, #4c5866, #0d1218 70%);
+  border: 0;
+  box-shadow:
+    0 0 0 1.5px #0b1620,
+    0 0 0 3px #b9c7d2,
+    0 2px 4px #000c;
+}
+.ub.me .ubl {
+  box-shadow:
+    0 0 0 1.5px #0b1620,
+    0 0 0 3px var(--moba-ring, #7fe9ff),
+    0 0 8px #5ef0ff99;
+}
+.ub.foe .ubl {
+  box-shadow:
+    0 0 0 1.5px #1a0606,
+    0 0 0 3px #e05a4a,
+    0 2px 4px #000c;
+}
+.ub.boss .ubl {
+  box-shadow:
+    0 0 0 1.5px #1a1206,
+    0 0 0 3px #ffd24a,
+    0 0 8px #ffbf2a99;
+}
+
+/* Barras del héroe arriba: cristal oscuro con filo dorado */
+.touch .bars {
+  background: linear-gradient(#13202c, #070d14);
+  border: 1px solid #c9a44a99;
+  box-shadow:
+    inset 0 1px 0 #ffffff1c,
+    0 4px 12px #000b;
+}
+.touch .bar.hp i,
+.touch .bar.mp i {
+  box-shadow: inset 0 3px 0 #ffffff40, inset 0 -3px 0 #0005;
+}
+.touch .bar.hp::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #0008 calc(10% - 1px) 10%);
+  pointer-events: none;
+}
+
+/* Botón de casa (menú principal), junto a la pausa */
+#homeBtn {
+  width: 36px;
+  height: 34px;
+  background: #0d1626d9;
+  border: 1px solid var(--edge);
+  border-radius: 4px;
+  color: var(--gold2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  touch-action: none;
+}
+.touch #homeBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--moba-glass);
+  border: 1.5px solid #8fa3b3;
+  font-size: 20px;
+}
